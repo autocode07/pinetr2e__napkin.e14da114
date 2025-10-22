@@ -138,8 +138,16 @@ def _generate_script(sd_context):
 
 
 def generate(diagram_name, output_dir, sd_context, _=None):
-    script = _generate_script(sd_context)
-    output_path = os.path.join(output_dir, diagram_name + '.puml')
-    with open(output_path, 'wt') as f:
-        f.write(script)
-    return [output_path]
+    """TODO: Implement this function"""
+    # Generate the PlantUML script content
+    script_content = _generate_script(sd_context)
+    
+    # Ensure output directory exists
+    os.makedirs(output_dir, exist_ok=True)
+    
+    # Create output file path with .puml extension
+    output_file = os.path.join(output_dir, diagram_name + '.puml')
+    
+    # Write the script to file
+    with open(output_file, 'w') as f:
+        f.write(script_content)
