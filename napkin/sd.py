@@ -171,9 +171,8 @@ class Frag:
         self.sd.enter_frag(self)
 
     def __exit__(self, *exc_args):
-        if exc_args[0]:
-            return
-        self.sd.exit_frag()
+        """TODO: Implement this function"""
+        pass
 
 
 class Context(object):
