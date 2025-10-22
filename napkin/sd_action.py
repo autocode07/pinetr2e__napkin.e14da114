@@ -9,14 +9,14 @@ class _Action(object):
 
 
 class Call(_Action):
-    def __init__(self, caller, callee, method_name, params,
-                 flags='', notes=None):
+    def __init__(self, caller, callee, method_name, params, flags='', notes=None):
+        """TODO: Implement this function"""
         self.caller = caller
         self.callee = callee
         self.method_name = method_name
         self.params = params
         self.flags = flags
-        self.notes = notes if notes else [None, None]
+        self.notes = notes
 
     def __repr__(self):
         return 'call from %s to %s::%s(%s) [%s%s]' % (
