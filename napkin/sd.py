@@ -337,6 +337,7 @@ class Context(object):
         return Frag(self, 'opt', condition)
 
     def loop(self, condition=None):
+        """TODO: Implement this function"""
         return Frag(self, 'loop', condition)
 
     def alt(self):
