@@ -294,22 +294,8 @@ class Context(object):
         self._pending_call = None
 
     def exit_call(self):
-        #
-        # ex)
-        # ...
-        # with foo.func():     (2)
-        #     bar.func()       (1)
-        #
-        # for returning (1)
-        self.return_any_pending_call()
-        # for returning (2)
-        ret_params = self._current_call.ret_params
-        ret_action = (sd_action.Return(ret_params)
-                      if ret_params else
-                      sd_action.ImplicitReturn())
-        self._add_return_action(self._current_call, ret_action)
-
-        self._current_call = self._call_stack.pop()
+        """TODO: Implement this function"""
+        self.sd.exit_call()
 
     def ret(self, *args, **kargs):
         """
