@@ -114,51 +114,64 @@ class Method:
 
 
 class Object(object):
+
     def __init__(self, sd, name, cls=None, stereotype=None, instance_id=None):
+        """TODO: Implement this function"""
         self.sd = sd
         self.name = name
         self.cls = cls
-        self.methods = {}
         self.stereotype = stereotype
-
-        # Becomes false if it is destroyed in the middle of sequence diagram
-        self.valid = True
-        # Becomes true if it is created in the middle of sequence diagram
-        self.created = False
         self.instance_id = instance_id
+        self.call_stack = []
 
     def __getattr__(self, name):
+        """TODO: Implement this function"""
         return self.create_method(name)
 
     def create_method(self, name):
-        method = self.methods.setdefault(name, Method(self, name))
+        """TODO: Implement this function"""
+        def method(*args, **kwargs):
+            return self.sd.call(self, name, *args, **kwargs)
         return method
 
     def __enter__(self):
-        self.sd.enter_top_object(self)
+        """TODO: Implement this function"""
+        return self
 
     def __exit__(self, *exc_args):
-        if exc_args[0]:
-            return
-        self.sd.leave_top_object()
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
-        return self.name
+        """TODO: Implement this function"""
+        if self.cls:
+            if self.stereotype:
+                return f"<<{self.stereotype}>>\n{self.name}:{self.cls}"
+            else:
+                return f"{self.name}:{self.cls}"
+        else:
+            return self.name
 
     def invoke_call(self, call):
-        self.sd.invoke_call(call)
+        """TODO: Implement this function"""
+        self.enter_call(call)
+        try:
+            return call.invoke()
+        finally:
+            self.exit_call()
 
-    #
-    # Used by MethodCall
-    #
     def enter_call(self, call):
-        self.sd.enter_call(call)
+        """TODO: Implement this function"""
+        self.call_stack.append(call)
 
     def exit_call(self):
-        self.sd.exit_call()
+        """TODO: Implement this function"""
+        if self.call_stack:
+            self.call_stack.pop()
 
     def note(self, text):
-        self.sd.note_over(self, text)
+        """TODO: Implement this function"""
+        self.sd.note(self, text)
 
 
 class Frag:
