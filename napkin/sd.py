@@ -143,7 +143,7 @@ class Object(object):
         self.sd.leave_top_object()
 
     def __repr__(self):
-        return self.name
+        return f"Params(args={self.args!r}, kargs={self.kargs!r})"
 
     def invoke_call(self, call):
         self.sd.invoke_call(call)
